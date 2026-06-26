@@ -1,0 +1,446 @@
+/* ===== RESET ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+/* ===== COLORS ===== */
+:root{
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:#ffffff;
+  --accent:#38bdf8;
+  --muted:#94a3b8;
+}
+
+/* LIGHT MODE FIXED (added missing bg/text usage consistency) */
+body.light{
+  --bg:#f1f5f9;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#475569;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:background 0.3s ease, color 0.3s ease;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  transition:0.4s ease;
+}
+
+nav.scrolled{
+  background:rgba(0,0,0,0.8);
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:var(--accent);
+}
+
+ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+
+ul li a{
+  text-decoration:none;
+  color:var(--text);
+  position:relative;
+  transition:0.3s;
+}
+
+ul li a::after{
+  content:'';
+  position:absolute;
+  width:0%;
+  height:2px;
+  left:0;
+  bottom:-5px;
+  background:var(--accent);
+  transition:0.3s;
+}
+
+ul li a:hover{
+  color:var(--accent);
+}
+
+ul li a:hover::after{
+  width:100%;
+}
+
+.toggle{
+  cursor:pointer;
+  padding:6px 12px;
+  border-radius:20px;
+  background:var(--accent);
+  color:#000;
+  font-weight:600;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  position:relative;
+  padding:20px;
+  overflow:hidden;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56,189,248,0.25), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(99,102,241,0.25), transparent 45%),
+    linear-gradient(135deg,#020617,#0f172a,#020617);
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:radial-gradient(circle, rgba(56,189,248,0.18), transparent 60%);
+  top:-120px;
+  right:-120px;
+  filter:blur(80px);
+}
+
+/* CARD */
+.hero-box{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:650px;
+  padding:55px 40px;
+  border-radius:22px;
+
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(20px);
+  box-shadow:0 25px 70px rgba(0,0,0,0.6);
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+}
+
+/* TITLE */
+.hero h1{
+  font-size:58px;
+  font-weight:800;
+  line-height:1.1;
+}
+
+/* GRADIENT TEXT */
+.hero span{
+  background:linear-gradient(90deg,#38bdf8,#6366f1);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+/* TEXT */
+.hero p{
+  font-size:16px;
+  opacity:0.8;
+  max-width:500px;
+  color:var(--muted);
+}
+
+/* BUTTONS */
+.hero-buttons{
+  display:flex;
+  gap:15px;
+  margin-top:10px;
+}
+
+/* BUTTON BASE */
+.btn{
+  border:none;
+  cursor:pointer;
+  padding:12px 26px;
+  border-radius:30px;
+  font-weight:600;
+  transition:0.3s ease;
+}
+
+/* PRIMARY */
+.btn.primary{
+  background:linear-gradient(135deg,#38bdf8,#6366f1);
+  color:white;
+  box-shadow:0 10px 25px rgba(56,189,248,0.25);
+}
+
+.btn.primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 35px rgba(56,189,248,0.4);
+}
+
+/* SECONDARY */
+.btn.secondary{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.25);
+  color:var(--text);
+}
+
+.btn.secondary:hover{
+  background:rgba(255,255,255,0.08);
+  border-color:var(--accent);
+  transform:translateY(-2px);
+}
+
+/* SECTIONS */
+.section{
+  padding:100px 40px;
+  text-align:center;
+}
+
+/* CARDS */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+  margin-top:30px;
+}
+
+.card{
+  width:260px;
+  padding:25px;
+  border-radius:15px;
+  background:var(--card);
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+}
+
+/* STATS */
+.stats{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:40px;
+}
+
+.stat{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  width:180px;
+}
+
+.stat h3{
+  font-size:28px;
+  color:var(--accent);
+}
+
+/* PROGRESS */
+.progress{
+  margin-top:15px;
+  background:#444;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress div{
+  height:8px;
+  background:var(--accent);
+}
+
+/* TABLE */
+table{
+  width:90%;
+  margin:30px auto;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #555;
+}
+
+th{
+  color:var(--accent);
+}
+
+/* FOOTER */
+footer{
+  padding:30px;
+  text-align:center;
+  opacity:0.6;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  ul{
+    display:none;
+  }
+
+  .hero h1{
+    font-size:42px;
+  }
+
+  .hero-box{
+    padding:40px 25px;
+  }
+}
+/* ===== GLOBAL SMOOTHNESS ===== */
+*{
+  transition: all 0.3s ease;
+}
+
+/* NAV LINKS HOVER */
+ul li a:hover{
+  color:var(--accent);
+  text-shadow:0 0 8px rgba(56,189,248,0.6);
+}
+
+/* TOGGLE BUTTON HOVER */
+.toggle:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 10px rgba(56,189,248,0.6);
+}
+
+/* HERO BUTTON HOVER ENHANCED */
+.btn:hover{
+  transform:translateY(-3px) scale(1.03);
+}
+
+/* CARDS HOVER (keep same style, just smoother) */
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 15px 30px rgba(0,0,0,0.5);
+}
+
+/* STATS HOVER */
+.stat:hover{
+  transform:translateY(-6px) scale(1.05);
+  box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* TABLE ROW HOVER */
+tr:hover{
+  background:rgba(56,189,248,0.1);
+}
+
+/* PROGRESS BAR HOVER */
+.progress:hover div{
+  filter:brightness(1.2);
+}
+
+/* HERO BOX HOVER */
+.hero-box:hover{
+  transform:scale(1.02);
+}
+
+/* FOOTER HOVER */
+footer:hover{
+  opacity:1;
+}
+/* =========================
+   CARD CURSOR LIGHT
+========================= */
+.card{
+  position:relative;
+  overflow:hidden;
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  top:var(--y);
+  left:var(--x);
+  width:0;
+  height:0;
+  background:radial-gradient(circle, rgba(255,255,255,0.15), transparent 60%);
+  transform:translate(-50%, -50%);
+  transition:width 0.3s, height 0.3s;
+  pointer-events:none;
+}
+
+.card:hover::before{
+  width:200px;
+  height:200px;
+}
+
+/* =========================
+   BUTTON CURSOR GLOW
+========================= */
+.btn{
+  position:relative;
+  overflow:hidden;
+}
+
+.btn::before{
+  content:'';
+  position:absolute;
+  top:var(--y);
+  left:var(--x);
+  width:0;
+  height:0;
+  background:radial-gradient(circle, rgba(255,255,255,0.25), transparent 60%);
+  transform:translate(-50%, -50%);
+  transition:width 0.3s, height 0.3s;
+}
+
+.btn:hover::before{
+  width:180px;
+  height:180px;
+}
+
+/* =========================
+   NAV LINK FOLLOW EFFECT
+========================= */
+ul li a{
+  position:relative;
+}
+
+ul li a::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:var(--x, 0);
+  width:0%;
+  height:2px;
+  background:var(--accent);
+  transform:translateX(-50%);
+  transition:width 0.3s;
+}
+
+ul li a:hover::after{
+  width:100%;
+}
+
+/* =========================
+   HERO PARALLAX SMOOTH
+========================= */
+.hero{
+  background-size:110%;
+  transition:background-position 0.2s ease;
+}

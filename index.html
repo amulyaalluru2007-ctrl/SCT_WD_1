@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav id="navbar">
+  <div class="logo">Dashboard</div>
+
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#analytics">Analytics</a></li>
+    <li><a href="#reports">Reports</a></li>
+    <li><a href="#settings">Settings</a></li>
+  </ul>
+
+  <div class="toggle" onclick="toggleMode()">Mode</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <div class="hero-box">
+
+    <h1>Smart Dashboard<span id="typing"></span></h1>
+
+    <p>
+      Modern interactive dashboard with powerful analytics and real-time insights
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn primary"
+        onclick="document.getElementById('analytics').scrollIntoView({behavior:'smooth'})">
+        Explore Dashboard
+      </button>
+
+      <button class="btn secondary"
+        onclick="document.getElementById('reports').scrollIntoView({behavior:'smooth'})">
+        View Reports
+      </button>
+    </div>
+
+  </div>
+
+  <div class="scroll-indicator"></div>
+
+</section>
+
+<!-- ANALYTICS -->
+<section class="section" id="analytics">
+  <h2>Analytics Overview</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <h3>1.2K</h3>
+      <p>Users</p>
+    </div>
+    <div class="stat">
+      <h3>₹45K</h3>
+      <p>Revenue</p>
+    </div>
+    <div class="stat">
+      <h3>87%</h3>
+      <p>Performance</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>👥 User Growth</h3>
+      <p>Increasing daily engagement</p>
+      <div class="progress"><div style="width:80%"></div></div>
+    </div>
+
+    <div class="card">
+      <h3>💰 Revenue</h3>
+      <p>Steady monthly increase</p>
+      <div class="progress"><div style="width:65%"></div></div>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Speed</h3>
+      <p>System performance metrics</p>
+      <div class="progress"><div style="width:90%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTS -->
+<section class="section" id="reports">
+  <h2>Reports Table</h2>
+
+  <table>
+    <tr>
+      <th>Month</th>
+      <th>Users</th>
+      <th>Revenue</th>
+    </tr>
+    <tr>
+      <td>Jan</td>
+      <td>800</td>
+      <td>₹20K</td>
+    </tr>
+    <tr>
+      <td>Feb</td>
+      <td>950</td>
+      <td>₹28K</td>
+    </tr>
+    <tr>
+      <td>Mar</td>
+      <td>1200</td>
+      <td>₹45K</td>
+    </tr>
+  </table>
+
+  <div class="cards">
+    <div class="card">
+      <h3>📊 Monthly</h3>
+      <p>Detailed insights</p>
+    </div>
+
+    <div class="card">
+      <h3>📈 Growth</h3>
+      <p>Track improvements</p>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="section" id="settings">
+  <h2>Settings</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>👤 Profile</h3>
+      <p>Edit user details</p>
+    </div>
+
+    <div class="card">
+      <h3>🔒 Security</h3>
+      <p>Password & privacy</p>
+    </div>
+
+    <div class="card">
+      <h3>🔔 Notifications</h3>
+      <p>Manage alerts</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Smart Dashboard | GitHub Project
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
